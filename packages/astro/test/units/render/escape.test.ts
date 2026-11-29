@@ -100,6 +100,18 @@ describe('unescapeHTML', () => {
 		assert.ok(String(result).includes('<b>bold</b>'));
 	});
 
+	it('can take a function returning a string of HTML', () => {
+		const result = unescapeHTML(() => '<b>bold</b>');
+		assert.ok(isHTMLString(result));
+		assert.equal(String(result), '<b>bold</b>');
+	});
+
+	it('can take an async function returning a string of HTML', async () => {
+		const result = await unescapeHTML(async () => '<b>bold</b>');
+		assert.ok(isHTMLString(result));
+		assert.equal(String(result), '<b>bold</b>');
+	});
+
 	it('can take an Iterator — Migrated from test/set-html.test.js', async () => {
 		function* gen() {
 			yield '<li>1</li>';

@@ -152,5 +152,10 @@ export function unescapeHTML(
 			return unescapeChunksAsync(str);
 		}
 	}
+	// Functions are called like function children in `renderChild`, so their result
+	// must be marked here or it would be escaped as text.
+	if (typeof str === 'function') {
+		return unescapeHTML(str());
+	}
 	return markHTMLString(str);
 }
